@@ -100,3 +100,9 @@ class BaseDelegate : public QObject
 ![](./img/test3.png)
 ![](./img/test4.png)
 ![](./img/test5.png)
+
+## Display Hex
+![](./img/testHEX.png)
+
+## Display ASCI
+![](./img/testASCI.png)
