@@ -246,17 +246,22 @@ void Viewer::wheelEvent(QWheelEvent *event)
     // битовое И!!!!!
     if(event->modifiers() & Qt::ControlModifier){
         if(m_delegate){
-            m_delegate->setScale(m_delegate->scale() + static_cast<int>((event->delta() / 120.)));
+            QPoint angleDelta = event->angleDelta();
+            int delta = angleDelta.y();
+            m_delegate->setScale(m_delegate->scale() + static_cast<int>((delta / 120.)));
         }
     } else{
         if(event->modifiers() & Qt::ShiftModifier){
-            int d = static_cast<int>(event->delta() / 120.) * 16; // сколько столбиков хотим сместить
+            QPoint angleDelta = event->angleDelta();
+            int delta = angleDelta.y();
+            int d = static_cast<int>(delta / 120.) * 16; // сколько столбиков хотим сместить
             //d *= bitsInElement(); // смещаем в элементах
 
             setStartClm(clm() - d);
         }else{
-
-            setStartRow(m_row - static_cast<int>(event->delta() / 120.) * 16); // +- 120 градусов. 16 сколько  прокручиваем на один щелчек колесика мыши
+            QPoint angleDelta = event->angleDelta();
+            int delta = angleDelta.y();
+            setStartRow(m_row - static_cast<int>(delta / 120.) * 16); // +- 120 градусов. 16 сколько  прокручиваем на один щелчек колесика мыши
         }
     }
 }
